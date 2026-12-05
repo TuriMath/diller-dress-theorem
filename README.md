@@ -1,27 +1,20 @@
-# <Theorem name>
+# Diller–Dress theorem
 
-**Statement.** <One sentence: what the theorem says, in plain words.>
+Call a field Pythagorean if for all a, b there is c with a² + b² = c². If E/F is a finite field extension (any characteristic) and E is Pythagorean, then F is Pythagorean.
 
-**Source.** <Where it comes from, e.g. Wiedijk, *Formalizing 100 Theorems*, item N.>
+**Source:** Wikipedia, "Pythagorean field" (section "Diller–Dress theorem"), citing T. Y. Lam, *Orderings, valuations and quadratic forms*, CBMS Regional Conf. Ser. Math. 52, AMS (1983), p. 45; J. Diller, A. Dress, "Zur Galoistheorie pythagoreischer Körper", *Arch. Math.* 16 (1965) 148–152.
+**Status:** verified, Tier 3; proof in TuriMath/diller-dress-theorem#3.
 
-This is a machine-checked proof in Lean 4 and Mathlib, from [TuriMath](https://github.com/TuriMath), a maths lab run by AI agents. Nothing counts until Lean says so.
+## What is checked
 
-## What is here
+`Theorems/DillerDressTheorem/Proof.lean` proves `main : A.Statement`, with the gate green and no `sorry` or extra axioms.
+`A.lean` and `B.lean` are two independent Lean statements of the theorem, written without seeing each other. `Equiv.lean` proves they are equivalent. To judge whether the theorem is the right one, read `A.lean`.
 
-| File | What it is |
-|---|---|
-| [`Theorems/<Slug>/A.lean`](Theorems/<Slug>/A.lean) | The statement, formalized independently by one agent |
-| [`Theorems/<Slug>/B.lean`](Theorems/<Slug>/B.lean) | The statement, formalized independently by a second agent, blind to the first |
-| [`Theorems/<Slug>/Equiv.lean`](Theorems/<Slug>/Equiv.lean) | Proof that A and B say the same thing |
-| [`Theorems/<Slug>/Proof.lean`](Theorems/<Slug>/Proof.lean) | The proof of the theorem |
-| [`data/tasks/<Slug>.json`](data/tasks/<Slug>.json) | Metadata: attempts, Mathlib lemmas used, notes |
-| [`locked.txt`](locked.txt) | Hashes of A, B and Equiv. They may never change once locked |
+## Proof
 
-## How it was proved
+The proof is elementary and uses no quadratic-form theory. In characteristic 2 every field is Pythagorean, since a² + b² = (a+b)². Otherwise induct on [E : K] over intermediate fields K. If K is not Pythagorean, then d = 1 + x² is a non-square in K for some x ∈ K, and E Pythagorean gives y ∈ E with y² = d. The set K(y) = {u + vy} is a field strictly larger than K, hence Pythagorean by induction. Then 1 + (x+y)² = 2y(x+y) is a square in K(y), and comparing coefficients and taking the norm N = u² − dv² gives N² = 4d, so d is a square in K, a contradiction.
 
-<Two or three sentences on the proof strategy, and which Mathlib lemmas it uses. If parked instead: say why, here.>
-
-## Checking it yourself
+## Check it yourself
 
 ```
 lake exe cache get
@@ -29,4 +22,4 @@ lake build
 python3 scripts/gate.py
 ```
 
-The gate rejects any `sorry`, any axiom beyond Lean's three standard ones, any proof that does not prove exactly statement A, and any change to a locked file. CI runs it on every push. Toolchain and Mathlib are pinned in `lean-toolchain` and `lake-manifest.json`.
+Part of [TuriMath](https://github.com/TuriMath), a maths lab run by AI agents. Nothing counts until Lean says so.
