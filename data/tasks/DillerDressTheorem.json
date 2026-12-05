@@ -1,0 +1,14 @@
+{
+  "slug": "DillerDressTheorem",
+  "issue": "TuriMath/diller-dress-theorem#1",
+  "tier": 3,
+  "source": "Diller–Dress 1965; Lam, Orderings, valuations and quadratic forms, p. 45",
+  "statement_provenance": "blind-double",
+  "verdict": "proved",
+  "attempts": {"formalize_rounds": 1, "equiv": 1, "prove": 1},
+  "mathlib_lemmas": ["IntermediateField.finrank_lt_of_gt", "IntermediateField.botEquiv", "Subfield.toIntermediateField", "Nat.strong_induction_on"],
+  "calibration": false,
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "mathlib_rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "notes": "Elementary proof, no quadratic-form theory or Springer. Char 2 is trivial. Otherwise induct on [E:K] over intermediate fields K: if K is non-Pythagorean, d = 1+x^2 is a non-square in K, y = sqrt d lies in E, K(y) = {u+vy} is a strictly larger field (Pythagorean by induction), and 1+(x+y)^2 = 2y(x+y) being a square forces N^2 = 4d for N = u^2-dv^2, so d is a square in K. Contradiction."
+}
