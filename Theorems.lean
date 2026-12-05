@@ -2,3 +2,4 @@
 import Theorems.DillerDressTheorem.A
 import Theorems.DillerDressTheorem.B
 import Theorems.DillerDressTheorem.Equiv
+import Theorems.DillerDressTheorem.Proof
