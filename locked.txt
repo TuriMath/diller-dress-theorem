@@ -1,1 +1,4 @@
 # sha256  path. Statements locked after their A<->B PR merged. Lines are only ever added (scripts/gate.py, check 6).
+abc36eb6acaf984d751b2a879e135e7fd92bbadd6ba81fd4f5cc0ff2d5904609  Theorems/DillerDressTheorem/A.lean
+5cae1a90fc9cfe23b9b16742791abf0a5d70667439f232ed815728425fca794f  Theorems/DillerDressTheorem/B.lean
+c680160704e8c120ff5d1a9b6345c45335ab5e9f2b23d924ec50011510de6380  Theorems/DillerDressTheorem/Equiv.lean
